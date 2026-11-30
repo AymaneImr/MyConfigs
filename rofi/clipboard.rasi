@@ -1,0 +1,40 @@
+@import "launcher.rasi"
+
+* { font: "JetBrainsMono Nerd Font 11"; }
+
+window {
+    width: 510px;
+    height: 400px;
+    padding: 16px;
+    border-radius: 14px;
+    location: south west;
+    anchor: south west;
+    x-offset: 90px;
+    y-offset: 17px;
+}
+
+mainbox { spacing: 14px; }
+
+inputbar {
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+entry { placeholder: "Search clipboard…"; }
+
+listview {
+    lines: 6;
+    spacing: 4px;
+    fixed-height: false;
+}
+
+element-icon {
+    enabled: true;
+    size: 2px;
+}
+
+element {
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+

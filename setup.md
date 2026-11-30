@@ -123,7 +123,7 @@ sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagema
 ### Clipboard
 
 ```fish
-sudo pacman -S wl-clipboard cliphist fuzzel
+sudo pacman -S wl-clipboard cliphist rofi papirus-icon-theme
 ```
 
 ### Editor and languages
@@ -195,6 +195,16 @@ pkill -i discord
 mkdir -p ~/.config/Vencord/settings
 cp ~/MyConfigs/vencord/settings.json ~/.config/Vencord/settings/
 ```
+
+### rofi: app launcher and clipboard history
+
+Check if `rofi` is installed
+
+```
+rofi -version
+```
+
+Copy `rofi` folder to *~/.config*
 
 ---
 
