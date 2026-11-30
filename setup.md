@@ -180,5 +180,21 @@ ya pkg add yazi-rs/flavors:catppuccin-mocha
 
 Open `nvim` once and let the plugin manager install everything.
 
+### Discord: Vencord
+
+Run `vencord` installer (requires discord to be installed):
+
+```fish
+sh -c "$(curl -sS https://vencord.dev/install.sh)"
+```
+
+Launch Discord so Vencord creates its folders, quit it again, then restore the saved settings:
+
+```fish
+pkill -i discord
+mkdir -p ~/.config/Vencord/settings
+cp ~/MyConfigs/vencord/settings.json ~/.config/Vencord/settings/
+```
+
 ---
 
