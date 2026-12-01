@@ -198,13 +198,69 @@ cp ~/MyConfigs/vencord/settings.json ~/.config/Vencord/settings/
 
 ### rofi: app launcher and clipboard history
 
-Check if `rofi` is installed
+- Check if `rofi` is installed
 
 ```
 rofi -version
 ```
 
 Copy `rofi` folder to *~/.config*
+
+### Dark theme for gtk apps
+
+- Install dep
+
+```fish
+sudo pacman -S xdg-desktop-portal-gtk gnome-themes-extra
+```
+
+```fish
+mkdir -p ~/.config/xdg-desktop-portal
+nvim ~/.config/xdg-desktop-portal/hyprland-portals.conf
+```
+- add these lines
+
+```
+[preferred]
+default=hyprland;gtk
+org.freedesktop.impl.portal.Settings=gtk
+```
+
+### Twilight cursor
+
+- download: `https://www.gnome-look.org/p/1607387`
+```fish
+cd ~/Downloads/
+unzip Twilight-cursors.zip
+sudo cp -r ~/Downloads/Twilight-cursors /usr/share/icons/
+hyprctl setcursor Twilight-cursors 24
+sudo nvim /etc/environment
+```
+- add these lines
+
+```
+XCURSOR_THEME=Twilight-cursors 
+XCURSOR_SIZE=24
+```
+
+***maybe reboot***
+
+```fish
+mkdir -p ~/cursor-work && cd ~/cursor-work
+cp -r /usr/share/icons/Twilight-cursors .
+hyprcursor-util --extract ./Twilight-cursors
+hyprcursor-util --create ./extracted_Twilight-cursors
+mv "theme_Extracted Theme" Twilight-hypr
+cp -r Twilight-hypr ~/.local/share/icons/
+sudo nvim /etc/environment
+```
+
+- change to
+
+```
+HYPRCURSOR_THEME=Twilight-hypr
+XCURSOR_SIZE=24
+```
 
 ---
 
