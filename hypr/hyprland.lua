@@ -1,0 +1,10 @@
+-- entry point
+require("modules/monitors")
+require("modules/env")
+require("modules/appearance")
+require("modules/animations")
+require("modules/layouts")
+require("modules/input")
+require("modules/keybinds")
+require("modules/rules")
+require("modules/autostart")

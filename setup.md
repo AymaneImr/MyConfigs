@@ -12,7 +12,7 @@ Stack: Arch (btrfs) · Hyprland · fish · kitty · Catppuccin Mocha `Themes`
 sudo pacman -Syu
 sudo pacman -S hyprpolkitagent xdg-user-dirs openssh git base-devel
 xdg-user-dirs-update
-systemctl enable sddm
+sudo systemctl enable sddm
 ```
 
 ### Network
@@ -28,7 +28,7 @@ post installation snapshot
 ```fish
 sudo snapper -c root create-config /
 sudo snapper -c root create --description "Minimal arch installation"
-systemctl enable --now grub-btrfsd.service
+sudo systemctl enable --now grub-btrfsd.service
 ```
 
 Verify with `sudo snapper -c root list`.
@@ -117,7 +117,7 @@ sudo pacman -S fish kitty starship
 ### CLI tools
 
 ```fish
-sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit
+sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit brightnessctl playerctl
 ```
 
 ### Clipboard
@@ -136,19 +136,19 @@ sudo pacman -S python-pip python-virtualenv rust-analyzer
 ### Apps (AUR)
 
 ```fish
-paru -S brave-bin discord zellij fastfetch glow
+paru -S brave-bin discord xdg-desktop-portal-hyprland zellij fastfetch glow
 ```
 `glow` is a command-line tool that renders Markdown files.
+`xdg-desktop-portal-hyprland` for discord screen sharing
 
 ---
 
 ## 6. Copy the configs into place
 
-***DONT*** exec THIS COMMAND aint no ALL dir THERE 
-copy just the files there.
+- Copy all configs to `~/.config`
 
 ```fish
-cp -r ~/MyConfigs/ALL ~/.config/
+cp -r ~/MyConfigs/{eza,fish,hypr,kitty,lazygit,nvim,rofi,starship,yazi} ~/.config/
 ```
 
 Open a new terminal so fish and starship load.
@@ -230,6 +230,7 @@ org.freedesktop.impl.portal.Settings=gtk
 
 - download: `https://www.gnome-look.org/p/1607387`
 ```fish
+sudo pacman -S xcur2png
 cd ~/Downloads/
 unzip Twilight-cursors.zip
 sudo cp -r ~/Downloads/Twilight-cursors /usr/share/icons/
@@ -255,7 +256,7 @@ cp -r Twilight-hypr ~/.local/share/icons/
 sudo nvim /etc/environment
 ```
 
-- change to
+- add these lines
 
 ```
 HYPRCURSOR_THEME=Twilight-hypr

@@ -1,0 +1,8 @@
+hl.on("hyprland.start", function()
+	hl.dispatch(hl.dsp.exec_cmd("systemctl --user start hyprpolkitagent"))
+	hl.dispatch(hl.dsp.exec_cmd("wl-paste --type text --watch cliphist store"))
+	hl.dispatch(hl.dsp.exec_cmd("wl-paste --type image --watch cliphist store"))
+	hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
+	hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'")
+	hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme 'Twilight-cursors'")
+end)
