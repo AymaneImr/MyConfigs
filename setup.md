@@ -44,34 +44,7 @@ makepkg -si
 
 ---
 
-## 2. Audio
-i forgot to install these audio packages
-ENABLE THEM
-
-```fish
-sudo pacman -S sof-firmware alsa-ucm-conf
-sudo pacman -S pipewire pipewire-alsa pipewire-pulse wireplumber alsa-utils
-
-systemctl --user enable --now pipewire.socket
-systemctl --user enable --now pipewire-pulse.socket
-systemctl --user enable --now wireplumber.service
-
-sudo reboot
-```
-
-Check after reboot:
-
-```fish
-wpctl status
-wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.5
-wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
-```
-
-`wpctl set-volume` takes a fraction (`0.5` = 50%). If there's still no sound, check `alsamixer` for muted channels and `sudo dmesg | grep -iE 'sof|snd|audio|firmware'`.
-
----
-
-## 3. Git and SSH 
+## 2. Git and SSH 
 
 ```fish
 git config --global user.name "YOUR_NAME"
@@ -91,7 +64,7 @@ ssh -T git@github.com            # test
 
 ---
 
-## 4. Clone the configs
+## 3. Clone the configs
 
 ```fish
 git clone git@github.com:AymaneImr/MyConfigs.git ~/MyConfigs
@@ -99,7 +72,7 @@ git clone git@github.com:AymaneImr/MyConfigs.git ~/MyConfigs
 
 ---
 
-## 5. Install packages (before copying any config)
+## 4. Install packages (before copying any config)
 
 ### Font
 
@@ -143,7 +116,7 @@ paru -S brave-bin discord xdg-desktop-portal-hyprland zellij fastfetch glow
 
 ---
 
-## 6. Copy the configs into place
+## 5. Copy the configs into place
 
 - Copy all configs to `~/.config`
 
@@ -155,7 +128,7 @@ Open a new terminal so fish and starship load.
 
 ---
 
-## 7. Install the plugins the configs depend on
+## 6. Install the plugins the configs depend on
 
 ### fish: fisher and fzf.fish
 
