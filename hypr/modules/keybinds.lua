@@ -137,3 +137,9 @@ hl.bind(
 		[[grim -g "$(slurp)" /tmp/screenshot.png && wl-copy < /tmp/screenshot.png && cp /tmp/screenshot.png ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png]]
 	)
 )
+
+-- lock screen
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
+
+-- toggle hyprsunset
+hl.bind("F10", hl.dsp.exec_cmd("pkill hyprsunset || hyprsunset -t 4500"))

@@ -90,7 +90,7 @@ sudo pacman -S fish kitty starship
 ### CLI tools
 
 ```fish
-sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit brightnessctl playerctl
+sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit brightnessctl playerctl hypridle hyprlock hyprsunset
 ```
 
 ### Clipboard
