@@ -1,0 +1,121 @@
+/* pure grayscale, transparent, 16px corners */
+@define-color bg       rgba(12, 12, 12, 0.60);
+@define-color card     rgba(255, 255, 255, 0.07);
+@define-color card-hov rgba(255, 255, 255, 0.14);
+@define-color fg       #f2f2f2;
+@define-color dim      #9a9a9a;
+@define-color line     rgba(255, 255, 255, 0.15);
+@define-color ink      #0c0c0c;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 14px;
+  color: @fg;
+}
+
+/* ---------- popup notifications ---------- */
+.floating-notifications.background { background: transparent; }
+.notification-row { outline: none; }
+.notification-row .notification-background { padding: 8px 12px; background: transparent; }
+
+.notification-row .notification-background .notification {
+  background: @bg;
+  border: 1px solid @line;
+  border-radius: 16px;
+  padding: 0;
+}
+.notification-row .notification-background .notification.critical { border: 1px solid @fg; }
+
+.notification-content { background: transparent; padding: 10px; }
+.notification-default-action { background: transparent; border-radius: 16px; }
+.notification-default-action:hover { background: @card; }
+
+.summary { font-weight: bold; font-size: 15px; }
+.time    { color: @dim; font-size: 12px; }
+.body    { color: @dim; }
+
+.notification-action {
+  background: @card;
+  border: 1px solid @line;
+  border-radius: 16px;
+  margin: 6px;
+  padding: 6px;
+}
+.notification-action:hover { background: @card-hov; }
+
+.close-button {
+  background: @card;
+  border: 1px solid @line;
+  border-radius: 100%;
+  min-width: 24px;
+  min-height: 24px;
+  margin: 6px;
+  padding: 0;
+}
+.close-button:hover { background: @fg; }
+.close-button:hover * { color: @ink; }
+
+/* ---------- control center ---------- */
+.control-center {
+  background: @bg;
+  border: 1px solid @line;
+  border-radius: 16px;
+  padding: 8px;
+}
+.control-center-list { background: transparent; }
+.control-center-list-placeholder { color: @dim; }
+
+.control-center .notification-row .notification-background .notification {
+  background: @card;
+  border: 1px solid @line;
+  border-radius: 16px;
+}
+.control-center .notification-row .notification-background .notification.critical {
+  border: 1px solid @fg;
+}
+
+.widget-title { margin: 8px; font-size: 1.4em; background: transparent; }
+.widget-title > button {
+  background: @card;
+  border: 1px solid @line;
+  border-radius: 16px;
+  padding: 4px 14px;
+}
+.widget-title > button:hover { background: @card-hov; }
+
+.widget-dnd { margin: 8px; font-size: 1.1em; background: transparent; }
+.widget-dnd > switch {
+  background: @card;
+  border: 1px solid @line;
+  border-radius: 16px;
+}
+.widget-dnd > switch slider { background: @fg; border-radius: 16px; }
+.widget-dnd > switch:checked { background: @fg; }
+.widget-dnd > switch:checked slider { background: @ink; }
+
+.widget-label { margin: 8px; background: transparent; }
+
+.widget-buttons-grid { margin: 8px; padding: 4px; background: transparent; }
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  background: @card;
+  border: 1px solid @line;
+  border-radius: 16px;
+  min-height: 44px;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button:hover { background: @card-hov; }
+.widget-buttons-grid > flowbox > flowboxchild > button:checked { background: @fg; }
+.widget-buttons-grid > flowbox > flowboxchild > button:checked * { color: @ink; }
+
+.widget-mpris, .widget-volume, .widget-backlight {
+  background: @card;
+  border: 1px solid @line;
+  border-radius: 16px;
+  padding: 8px;
+  margin: 8px;
+}
+.widget-mpris button { background: transparent; border-radius: 16px; }
+.widget-mpris button:hover { background: @card-hov; }
+
+scale trough { background: @line; border-radius: 16px; min-height: 6px; }
+scale trough highlight { background: @fg; border-radius: 16px; }
+scale slider { background: @fg; border-radius: 100%; min-width: 14px; min-height: 14px; }

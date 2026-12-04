@@ -54,3 +54,9 @@ hl.window_rule({
 	opacity = "0.9",
 	animation = "popin 80%",
 })
+
+-- swaync rules
+hl.layer_rule({
+	match = { namespace = "swaync-notification-window" },
+	animation = "slide right",
+})

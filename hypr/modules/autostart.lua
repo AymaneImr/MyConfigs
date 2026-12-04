@@ -1,6 +1,7 @@
 hl.on("hyprland.start", function()
 	hl.exec_cmd("hypridle")
 	hl.exec_cmd("hyprsunset")
+	hl.exec_cmd("swaync")
 	hl.dispatch(hl.dsp.exec_cmd("systemctl --user start hyprpolkitagent"))
 	hl.dispatch(hl.dsp.exec_cmd("wl-paste --type text --watch cliphist store"))
 	hl.dispatch(hl.dsp.exec_cmd("wl-paste --type image --watch cliphist store"))

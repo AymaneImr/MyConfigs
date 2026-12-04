@@ -90,7 +90,7 @@ sudo pacman -S fish kitty starship
 ### CLI tools
 
 ```fish
-sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit brightnessctl playerctl hypridle hyprlock hyprsunset
+sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit brightnessctl playerctl hypridle hyprlock hyprsunset swaync libnotify
 ```
 
 ### Clipboard
@@ -121,7 +121,7 @@ paru -S brave-bin discord xdg-desktop-portal-hyprland zellij fastfetch glow
 - Copy all configs to `~/.config`
 
 ```fish
-cp -r ~/MyConfigs/{eza,fish,hypr,kitty,lazygit,nvim,rofi,starship,yazi} ~/.config/
+cp -r ~/MyConfigs/{eza,fish,hypr,kitty,lazygit,nvim,rofi,starship,yazi,swaync} ~/.config/
 ```
 
 Open a new terminal so fish and starship load.
