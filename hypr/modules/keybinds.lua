@@ -121,3 +121,19 @@ hl.bind(mainMod .. " + SHIFT + B", function()
 		hl.exec_cmd("notify-send -t 1500 'Transparency + blur' 'ON'")
 	end
 end)
+
+-- screenshot all
+hl.bind(
+	mainMod .. " + CTRL_R + A",
+	hl.dsp.exec_cmd(
+		[[grim /tmp/screenshot.png && wl-copy < /tmp/screenshot.png && cp /tmp/screenshot.png ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png]]
+	)
+)
+
+-- screenshot section
+hl.bind(
+	mainMod .. " + A",
+	hl.dsp.exec_cmd(
+		[[grim -g "$(slurp)" /tmp/screenshot.png && wl-copy < /tmp/screenshot.png && cp /tmp/screenshot.png ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png]]
+	)
+)

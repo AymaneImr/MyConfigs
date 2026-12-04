@@ -236,5 +236,11 @@ HYPRCURSOR_THEME=Twilight-hypr
 XCURSOR_SIZE=24
 ```
 
+### ScreenShots
+
+```fish
+sudo pacman -S grim slurp
+```
+
 ---
 
