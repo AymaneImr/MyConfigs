@@ -23,7 +23,7 @@ set fzf_preview_dir_cmd eza --all --color=always
 set fzf_fd_opts --hidden --exclude=.git
 
 if status is-interactive
-    zoxide init fish | source
+    zoxide init fish --cmd cd | source
 end
 
 if status is-interactive
