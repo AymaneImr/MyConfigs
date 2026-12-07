@@ -13,6 +13,7 @@ sudo pacman -Syu
 sudo pacman -S hyprpolkitagent xdg-user-dirs openssh git base-devel
 xdg-user-dirs-update
 sudo systemctl enable sddm
+sudo systemctl enable --now power-profiles-daemon
 ```
 
 ### Network
@@ -90,7 +91,7 @@ sudo pacman -S fish kitty starship
 ### CLI tools
 
 ```fish
-sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit brightnessctl playerctl hypridle hyprlock hyprsunset swaync libnotify
+sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit brightnessctl playerctl hypridle hyprlock hyprsunset swaync libnotify waybar power-profiles-daemon pavucontrol
 ```
 
 ### Clipboard
@@ -121,7 +122,7 @@ paru -S brave-bin discord xdg-desktop-portal-hyprland zellij fastfetch glow
 - Copy all configs to `~/.config`
 
 ```fish
-cp -r ~/MyConfigs/{eza,fish,hypr,kitty,lazygit,nvim,rofi,starship,yazi,swaync} ~/.config/
+cp -r ~/MyConfigs/{eza,fish,hypr,kitty,lazygit,nvim,rofi,starship,yazi,swaync,waybar} ~/.config/
 ```
 
 Open a new terminal so fish and starship load.

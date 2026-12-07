@@ -60,3 +60,10 @@ hl.layer_rule({
 	match = { namespace = "swaync-notification-window" },
 	animation = "slide right",
 })
+
+hl.layer_rule({
+	match = { namespace = "waybar" },
+	blur = true,
+	ignore_alpha = 0.5,
+	animation = "slide",
+})

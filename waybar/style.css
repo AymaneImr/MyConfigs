@@ -1,0 +1,175 @@
+@import url("mpris-color.css");
+@define-color fg #d4d4d4;
+@define-color bg rgba(14, 14, 14, 0.65);
+@define-color bg-solid rgba(14, 14, 14, 0.95);
+@define-color bg-hover rgba(255, 255, 255, 0.06);
+@define-color bg-active rgba(255, 255, 255, 0.08);
+@define-color bg-subtle rgba(255, 255, 255, 0.05);
+@define-color br #3d3d3d;
+@define-color br-hover #5a5a5a;
+
+* {
+  color: @fg;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  font-family: 'JetBrainsMono Nerd Font', 'Noto Sans Mono', 'Liberation Mono';
+  font-size: 12px;
+  font-weight: 500;
+}
+
+window#waybar { background: transparent; margin-top: 10px; }
+
+window#waybar.empty #window {
+  background: transparent;
+  color: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+#mpris.empty { background: transparent; }
+
+/* ── workspaces ── */
+
+#workspaces {
+  background-color: @bg;
+  border-radius: 5px;
+  border: 2px solid @br;
+  margin-left: 5px;
+  padding: 2px;
+}
+
+#workspaces button {
+  all: initial;
+  min-width: 18px;
+  padding: 0 8px;
+  margin: 0 1px;
+  color: transparent;
+  font-family: 'JetBrainsMono Nerd Font', 'Noto Sans Mono', 'Liberation Mono';
+  font-size: 12px;
+  font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 2px solid transparent;
+  border-radius: 4px;
+  transition: all 0.2s ease-out;
+}
+
+#workspaces button:hover {
+  color: rgba(212, 212, 212, 0.40);
+  padding: 0 10px;
+  background: @bg-subtle;
+}
+
+#workspaces button.active {
+  color: #ffffff;
+  padding: 0 10px;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+}
+
+#workspaces button.urgent   { color: #e06c75; padding: 0 13px; }
+#workspaces button.empty    { opacity: 0.2; }
+#workspaces button.occupied { opacity: 0.55; padding: 0 13px; }
+
+/* ── shared module base ── */
+
+#mpris, #window, #pulseaudio, #pulseaudio.microphone,
+#custom-arch, #power-profiles-daemon, #custom-notification,
+#battery, #network, #clock, #tray-expander {
+  background-color: @bg;
+  min-width: 12px;
+  border-radius: 5px;
+  border: 2px solid @br;
+  padding: 0 10px;
+  margin-left: 5px;
+  transition: all 0.2s ease-out;
+}
+
+/* ── hover states ── */
+
+#mpris:hover, #pulseaudio:hover, #pulseaudio.microphone:hover,
+#custom-arch:hover, #power-profiles-daemon:hover,
+#custom-notification:hover, #battery:hover,
+#network:hover, #clock:hover {
+  background-color: @bg-hover;
+  border-color: @br-hover;
+}
+
+/* ── power profile states ── */
+
+#power-profiles-daemon.performance { color: #e06c75; border-color: #5a2525; }
+#power-profiles-daemon.balanced    { color: @fg;     border-color: @br;     }
+#power-profiles-daemon.power-saver { color: #98c379; border-color: #2e4a28; }
+
+/* ── battery states ── */
+/* order matters: more specific rules below override less specific ones above */
+
+/* plugged (100% + charger, no discharge): blue — must be first so charging can override */
+#battery.plugged { color: #6a9bbf; border-color: #1e3348; }
+
+/* discharging level colors */
+#battery.good     { color: #7dae7d; border-color: #2a422a; }
+#battery.medium   { color: #c8b96a; border-color: #42380e; }
+#battery.warning  { color: #c87d5a; border-color: #4a2510; }
+#battery.critical { color: #c85a5a; border-color: #4a1515; }
+
+/* charging always green, overrides everything above */
+#battery.charging                { color: #7dae7d; border-color: #2a422a; }
+#battery.charging.good           { color: #7dae7d; border-color: #2a422a; }
+#battery.charging.medium         { color: #7dae7d; border-color: #2a422a; }
+#battery.charging.warning        { color: #7dae7d; border-color: #2a422a; }
+#battery.charging.critical       { color: #7dae7d; border-color: #2a422a; }
+
+/* ── misc ── */
+
+#pulseaudio.microphone.source-muted { color: #666666; border-color: #252525; }
+#network.disconnected                { color: #666666; border-color: #252525; }
+#pulseaudio.muted                    { color: #666666; border-color: #252525; }
+
+#custom-arch         { min-width: 26px; padding: 0 7px; }
+#network             { min-width: 26px; padding: 0 5px; }
+#pulseaudio.microphone { min-width: 26px; padding: 0 5px; }
+#custom-notification { min-width: 26px; padding: 0 5px; }
+#custom-expand-icon  { padding: 0; margin: 0; }
+#tray-expander       { padding: 0 8px; }
+
+#tray {
+  margin: 0;
+  background-color: transparent;
+  border: none;
+}
+
+#pulseaudio { padding: 0 12px 0 10px; }
+
+#mpris   { margin-right: 5px; }
+#battery { margin-right: 5px; }
+
+/* ── tooltip ── */
+
+tooltip {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: @bg-solid;
+  border: 2px solid @br;
+}
+
+tooltip label { color: @fg; }
+
+.hidden { opacity: 0; }
+
+/* ── battery states FINAL ── */
+#battery                         { color: #7dae7d; border-color: #2a422a; }
+#battery.good                    { color: #7dae7d; border-color: #2a422a; }
+#battery.medium                  { color: #c8b96a; border-color: #42380e; }
+#battery.warning                 { color: #c87d5a; border-color: #4a2510; }
+#battery.critical                { color: #c85a5a; border-color: #4a1515; }
+#battery.plugged                 { color: #6a9bbf; border-color: #1e3348; }
+#battery.charging                { color: #7dae7d; border-color: #2a422a; }
+#battery.charging.critical       { color: #7dae7d; border-color: #2a422a; }
+#battery.charging.warning        { color: #7dae7d; border-color: #2a422a; }
+#battery.charging.medium         { color: #7dae7d; border-color: #2a422a; }
+#battery.charging.good           { color: #7dae7d; border-color: #2a422a; }
+#battery.not-charging { color: #6a9bbf; border-color: #1e3348; }

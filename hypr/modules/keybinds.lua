@@ -146,3 +146,6 @@ hl.bind("F10", hl.dsp.exec_cmd("pkill hyprsunset || hyprsunset -t 4500"))
 
 -- notifications menu
 hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t"))
+
+-- toggle waybar
+hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("pkill waybar || waybar"), { desc = "Toggle waybar" })
