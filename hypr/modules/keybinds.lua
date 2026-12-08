@@ -149,3 +149,6 @@ hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t"))
 
 -- toggle waybar
 hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("pkill waybar || waybar"), { desc = "Toggle waybar" })
+
+-- wallpaper engine
+hl.bind("SUPER + W", hl.dsp.exec_cmd("skwd-wall-v2"), { desc = "Toggle wallpaper engine" })

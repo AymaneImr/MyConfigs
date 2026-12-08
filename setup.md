@@ -243,5 +243,13 @@ XCURSOR_SIZE=24
 sudo pacman -S grim slurp
 ```
 
+### Wallpaper engine 
+
+```fish
+paru -S skwd-wall-v2-bin skwd-lens-bin
+systemctl --user enable --now skwd-walld.service
+systemctl --user daemon-reload
+```
+
 ---
 
