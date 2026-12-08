@@ -30,6 +30,31 @@ post installation snapshot
 sudo snapper -c root create-config /
 sudo snapper -c root create --description "Minimal arch installation"
 sudo systemctl enable --now grub-btrfsd.service
+sudo systemctl enable --now snapper-cleanup.timer
+sudo systemctl disbale --now snapper-timeline.timer
+```
+
+- edit 
+```fish
+sudo nvim /etc/snapper/configs/root
+```
+```
+TIMELINE_CREATE="no"
+NUMBER_LIMIT="15"
+NUMBER_LIMIT_IMPORTANT="10"
+```
+
+- uncomment and edit
+```fish
+sudo nvim /etc/default/grub-btrfs/config
+```
+```
+GRUB_BTRFS_SUBMENUNAME="Snapshots"
+GRUB_BTRFS_LIMIT="15"
+```
+- regenerate 
+```fish
+sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 Verify with `sudo snapper -c root list`.

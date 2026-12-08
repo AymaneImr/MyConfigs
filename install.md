@@ -192,6 +192,12 @@ nvim /etc/default/grub
 - edit 
 `GRUB_TIMEOUT=5`
 
+- if you want to disable GRUB EFI BootNext entries 
+- add 
+```
+GRUB_DISABLE_BOOTNEXT=true
+```
+
 - gen grub config
 
 ```fish
