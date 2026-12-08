@@ -78,7 +78,7 @@ git clone git@github.com:AymaneImr/MyConfigs.git ~/MyConfigs
 ### Font
 
 ```fish
-sudo pacman -S ttf-jetbrains-mono-nerd
+sudo pacman -S ttf-jetbrains-mono-nerd noto-fonts-emoji noto-fonts ttf-nerd-fonts-symbols ttf-font-awesome
 fc-cache -fv
 ```
 
