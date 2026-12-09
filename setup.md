@@ -59,6 +59,134 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 
 Verify with `sudo snapper -c root list`.
 
+### Rollback between Snapshots
+
+- by default snapper creates read-only snpashots,
+so system updates or modification cant be done in the snapshot.
+- to rollback ur system to a specific snapshot, follow these steps:
+**be careful when u fully rollback to snapshot all system packages
+are lost and must be installed again,
+@ subvolume is replaced by the @ snapshot subvolume,
+but @home subvolume is untouched**
+
+- add this script to
+
+```fish
+sudo nano /usr/local/bin/btrfs-rollback
+```
+```
+set -euo pipefail
+
+DEV=/dev/nvme0n1p2
+N=${1:?usage: btrfs-rollback <snapshot number>}
+[ "$EUID" -eq 0 ] || exec sudo "$0" "$@"
+
+TOP=$(mktemp -d)
+mount -o subvolid=5 "$DEV" "$TOP"
+trap 'umount "$TOP"; rmdir "$TOP"' EXIT
+
+SNAP="$TOP/@/.snapshots/$N/snapshot"
+[ -d "$SNAP" ] || { echo "snapshot $N not found"; exit 1; }
+
+read -rp "Make snapshot $N your system and reboot into it? [y/N] " a
+[ "$a" = y ] || exit 0
+
+OLD="@.before-rollback-$(date +%Y%m%d-%H%M%S)"
+
+btrfs subvolume snapshot "$SNAP" "$TOP/@new"
+sed -i -E '/btrfs/ { /subvol=/ { s/subvolid=[0-9]+,//; s/,subvolid=[0-9]+// } }' "$TOP/@new/etc/fstab"
+
+rmdir "$TOP/@new/.snapshots"
+mv "$TOP/@" "$TOP/$OLD"
+mv "$TOP/$OLD/.snapshots" "$TOP/@new/.snapshots"
+mv "$TOP/@new" "$TOP/@"
+
+echo "Done. Old system kept as $OLD. Reboot now."
+```
+
+```fish
+sudo chmod +x /usr/local/bin/btrfs-rollback
+```
+
+- create snapshot and remember the **number printed**
+```fish
+sudo snapper -c root create --description "rollback test" --print-number
+```
+- stop these services temporary 
+```fish
+sudo systemctl stop snapper-cleanup.timer
+sudo systemctl stop grub-btrfsd 
+```
+
+- rollback
+```fish
+sudo btrfs-rollback <number printed>
+```
+
+- **check**
+proceed `only` if the previous command returned this line from the script at the end: 
+```
+Done. Old system kept as $OLD. Reboot now.
+```
+
+- reboot
+```fish
+reboot
+```
+- grub
+pick ur `arch linux entry` not the snapshot menu.
+
+- enable services back
+```fish
+sudo systemctl enable snapper-cleanup.timer
+sudo systemctl enable grub-btrfsd 
+```
+
+- **Optional** `delete` old root 
+```fish
+sudo mount -o subvolid=5 /dev/nvme0n1p2 /mnt
+sudo ls /mnt
+```
+copy from `@.`
+example
+```fish
+sudo btrfs subvolume delete -R /mnt/@.before-rollback-20261209-213045
+```
+
+- check its gone then unmount
+```fish
+sudo ls /mnt
+sudo umount /mnt
+```
+
+- **Optional** if you `didnt delete` the old root and want to rollback to it again,
+follow steps:
+
+- make sure u have the script 
+```fish
+cat /usr/local/bin/btrfs-rollback
+```
+
+- swap back to old root
+```fish
+sudo mount -o subvolid=5 /dev/nvme0n1p2 /mnt
+sudo mv /mnt/@ /mnt/@.rolled-back
+```
+
+- again copy from `@.`
+```fish
+sudo ls /mnt
+sudo mv /mnt/@.before-rollback-<correct_date_from_ls> /mnt/@
+sudo mv /mnt/@.rolled-back/.snapshots /mnt/@/.snapshots
+```
+
+- unmount then reboot to ur old root.
+```fish
+sudo umount /mnt
+reboot
+```
+
+
 ### AUR helper (paru)
 add the best AUR helper (written in rust>>>>>> ) 
 
