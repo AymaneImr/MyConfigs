@@ -256,8 +256,9 @@ sudo pacman -S wl-clipboard cliphist rofi papirus-icon-theme
 ### Editor and languages
 
 ```fish
-sudo pacman -S neovim go python lua rust luarocks
+sudo pacman -S neovim go python lua rustup luarocks
 sudo pacman -S python-pip python-virtualenv rust-analyzer
+rustup default stable
 ```
 
 ### Apps (AUR)
