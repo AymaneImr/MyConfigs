@@ -1,0 +1,31 @@
+# zj-stat: tiny helpers for the zjstatus command widgets.
+#   zj-stat cpu        CPU usage, sampled over 1 second
+#   zj-stat ram        used memory in GiB
+#   zj-stat sessions   number of live (non-exited) zellij sessions
+set -u
+
+case "${1:-}" in
+cpu)
+  read -r _ u1 n1 s1 i1 w1 q1 sq1 _ </proc/stat
+  sleep 1
+  read -r _ u2 n2 s2 i2 w2 q2 sq2 _ </proc/stat
+  idle=$(((i2 + w2) - (i1 + w1)))
+  total=$(((u2 + n2 + s2 + i2 + w2 + q2 + sq2) - (u1 + n1 + s1 + i1 + w1 + q1 + sq1)))
+  if ((total > 0)); then
+    printf '%d%%\n' $((100 * (total - idle) / total))
+  else
+    echo "0%"
+  fi
+  ;;
+ram)
+  awk '/MemTotal/ {t=$2} /MemAvailable/ {a=$2} END {printf "%.1fG\n", (t-a)/1048576}' /proc/meminfo
+  ;;
+sessions)
+  n=$(zellij list-sessions --no-formatting 2>/dev/null | grep -vc EXITED)
+  echo "${n:-0}"
+  ;;
+*)
+  echo "usage: zj-stat {cpu|ram|sessions}" >&2
+  exit 1
+  ;;
+esac

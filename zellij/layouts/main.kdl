@@ -1,0 +1,71 @@
+layout {
+    default_tab_template {
+
+        pane size=1 borderless=true {
+            plugin location="zjstatus" {
+                format_left   "#[fg=#89b4fa] {session}#[fg=#45475a]"
+                format_center "{tabs}"
+                format_right  "#[fg=#6c7086]sessions #[fg=#a6adc8]{command_sessions}"
+                format_space  ""
+
+                tab_normal    "#[fg=#6c7086] {index} {name} "
+                tab_active    "#[fg=#89b4fa] {index} {name} "
+                tab_rename    "#[fg=#f9e2af] {index} {name} "
+
+                command_sessions_command    "zj-stat sessions"
+                command_sessions_format     "{stdout}"
+                command_sessions_interval   "5"
+                command_sessions_rendermode "static"
+            }
+        }
+
+        children
+
+        pane size=1 borderless=true {
+            plugin location="zjstatus" {
+                format_left   "{mode}{command_git_branch}"
+                format_center ""
+                format_right  "{command_cpu}{command_ram}{datetime}"
+                format_space  ""
+
+                mode_normal       "#[fg=#7f849c] NORMAL "
+                mode_locked       "#[fg=#f38ba8] LOCKED "
+                mode_pane         "#[fg=#89b4fa] PANE "
+                mode_tab          "#[fg=#89b4fa] TAB "
+                mode_resize       "#[fg=#89b4fa] RESIZE "
+                mode_move         "#[fg=#89b4fa] MOVE "
+                mode_scroll       "#[fg=#89b4fa] SCROLL "
+                mode_search       "#[fg=#89b4fa] SEARCH "
+                mode_enter_search "#[fg=#89b4fa] SEARCH "
+                mode_session      "#[fg=#89b4fa] SESSION "
+                mode_rename_tab   "#[fg=#f9e2af] RENAME "
+                mode_rename_pane  "#[fg=#f9e2af] RENAME "
+                mode_prompt       "#[fg=#89b4fa] PROMPT "
+                mode_tmux         "#[fg=#89b4fa] TMUX "
+
+                command_git_branch_command    "git rev-parse --abbrev-ref HEAD"
+                command_git_branch_format     "#[fg=#a6adc8]{stdout}"
+                command_git_branch_interval   "10"
+                command_git_branch_rendermode "static"
+
+                command_cpu_command    "zj-stat cpu"
+                command_cpu_format     "#[fg=#6c7086]cpu #[fg=#a6adc8]{stdout}  "
+                command_cpu_interval   "3"
+                command_cpu_rendermode "static"
+
+                command_ram_command    "zj-stat ram"
+                command_ram_format     "#[fg=#6c7086]ram #[fg=#a6adc8]{stdout}  "
+                command_ram_interval   "5"
+                command_ram_rendermode "static"
+
+                datetime          "#[fg=#a6adc8]{format} "
+                datetime_format   "%H:%M"
+                datetime_timezone "UTC"
+            }
+        }
+    }
+
+    tab focus=true {
+        pane
+    }
+}

@@ -1,0 +1,128 @@
+themes {
+    catppuccin-glass {
+        text_unselected {
+            base "#cdd6f4"
+            background "#181825"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#a6e3a1"
+            emphasis_3 "#f5c2e7"
+        }
+        text_selected {
+            base "#cdd6f4"
+            background "#313244"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#a6e3a1"
+            emphasis_3 "#f5c2e7"
+        }
+        ribbon_selected {
+            base "#11111b"
+            background "#89b4fa"
+            emphasis_0 "#f38ba8"
+            emphasis_1 "#fab387"
+            emphasis_2 "#f5c2e7"
+            emphasis_3 "#cba6f7"
+        }
+        ribbon_unselected {
+            base "#cdd6f4"
+            background "#313244"
+            emphasis_0 "#f38ba8"
+            emphasis_1 "#cdd6f4"
+            emphasis_2 "#89b4fa"
+            emphasis_3 "#f5c2e7"
+        }
+        table_title {
+            base "#89b4fa"
+            background 0
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#a6e3a1"
+            emphasis_3 "#f5c2e7"
+        }
+        table_cell_selected {
+            base "#cdd6f4"
+            background "#313244"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#a6e3a1"
+            emphasis_3 "#f5c2e7"
+        }
+        table_cell_unselected {
+            base "#cdd6f4"
+            background "#181825"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#a6e3a1"
+            emphasis_3 "#f5c2e7"
+        }
+        list_selected {
+            base "#cdd6f4"
+            background "#313244"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#a6e3a1"
+            emphasis_3 "#f5c2e7"
+        }
+        list_unselected {
+            base "#cdd6f4"
+            background "#181825"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#a6e3a1"
+            emphasis_3 "#f5c2e7"
+        }
+        frame_selected {
+            base "#89b4fa"
+            background 0
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#f5c2e7"
+            emphasis_3 0
+        }
+        frame_unselected {
+            base "#45475a"
+            background 0
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#f5c2e7"
+            emphasis_3 0
+        }
+        frame_highlight {
+            base "#fab387"
+            background 0
+            emphasis_0 "#f5c2e7"
+            emphasis_1 "#fab387"
+            emphasis_2 "#fab387"
+            emphasis_3 "#fab387"
+        }
+        exit_code_success {
+            base "#a6e3a1"
+            background 0
+            emphasis_0 "#89dceb"
+            emphasis_1 "#181825"
+            emphasis_2 "#f5c2e7"
+            emphasis_3 "#89b4fa"
+        }
+        exit_code_error {
+            base "#f38ba8"
+            background 0
+            emphasis_0 "#f9e2af"
+            emphasis_1 0
+            emphasis_2 0
+            emphasis_3 0
+        }
+        multiplayer_user_colors {
+            player_1 "#f5c2e7"
+            player_2 "#89b4fa"
+            player_3 0
+            player_4 "#f9e2af"
+            player_5 "#89dceb"
+            player_6 0
+            player_7 "#f38ba8"
+            player_8 0
+            player_9 0
+            player_10 0
+        }
+    }
+}
