@@ -415,7 +415,6 @@ rustup target add wasm32-wasip1
 curl -fLO https://github.com/dj95/zjstatus/releases/latest/download/zjstatus.wasm
 curl -fLO https://github.com/rvcas/room/releases/latest/download/room.wasm
 curl -fLO https://github.com/fresh2dev/zellij-autolock/releases/latest/download/zellij-autolock.wasm
-curl -fLO https://github.com/mostafaqanbaryan/zellij-switch/releases/latest/download/zellij-switch.wasm
 curl -fLO https://github.com/karimould/zellij-forgot/releases/latest/download/zellij_forgot.wasm
 
 git clone git@github.com:Nacho114/harpoon.git
