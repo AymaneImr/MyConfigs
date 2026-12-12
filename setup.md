@@ -61,7 +61,10 @@ Verify with `sudo snapper -c root list`.
 
 ### Rollback between Snapshots
 
-- by default snapper creates read-only snpashots,
+> [!WARNING]
+> This guide is specific to my btrfs subvolume layout, so make sure ur btrfs subvolume layout matches mine.
+
+- by default snapper creates read-only snapshots,
 so system updates or modification cant be done in the snapshot.
 - to rollback ur system to a specific snapshot, follow these steps:
 **be careful when u fully rollback to snapshot all system packages
