@@ -145,10 +145,16 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind("F10", hl.dsp.exec_cmd("pkill hyprsunset || hyprsunset -t 4500"))
 
 -- notifications menu
-hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t"))
 
 -- toggle waybar
 hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("pkill waybar || waybar"), { desc = "Toggle waybar" })
 
 -- wallpaper engine
-hl.bind("SUPER + W", hl.dsp.exec_cmd("skwd-wall-v2"), { desc = "Toggle wallpaper engine" })
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("skwd-wall-v2"), { desc = "Toggle wallpaper engine" })
+
+-- shutdown system
+hl.bind(mainMod .. " + CTRL + BACKSPACE", hl.dsp.exec_cmd("systemctl poweroff"), { desc = "Shutdown system" })
+
+-- reboot system
+hl.bind(mainMod .. " + CTRL + DELETE", hl.dsp.exec_cmd("systemctl reboot"), { desc = "Reboot system" })
