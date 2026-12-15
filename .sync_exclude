@@ -1,0 +1,10 @@
+/fish/completions/
+/fish/conf.d/
+/fish/fish_variables
+/fish/functions/_fzf_*.fish
+/fish/functions/fisher.fish
+/fish/functions/fzf_configure_bindings.fish
+
+/zellij/plugins/
+
+/yazi/flavors/

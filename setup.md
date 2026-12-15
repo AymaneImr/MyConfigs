@@ -247,7 +247,7 @@ sudo pacman -S fish kitty starship
 ### CLI tools
 
 ```fish
-sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit brightnessctl playerctl hypridle hyprlock hyprsunset swaync libnotify waybar power-profiles-daemon pavucontrol
+sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit brightnessctl playerctl hypridle hyprlock hyprsunset swaync libnotify waybar power-profiles-daemon pavucontrol inotify-tools
 ```
 
 ### Clipboard
@@ -267,7 +267,7 @@ rustup default stable
 ### Apps (AUR)
 
 ```fish
-paru -S brave-bin discord xdg-desktop-portal-hyprland zellij fastfetch glow duf
+paru -S brave-bin discord xdg-desktop-portal-hyprland zellij fastfetch glow duf rsync
 ```
 `glow` is a command-line tool that renders Markdown files.
 `xdg-desktop-portal-hyprland` for discord screen sharing
@@ -433,3 +433,88 @@ fish_add_path ~/.config/zellij/bin
 
 ---
 
+## 7. Systemd services 
+
+### Rsync
+
+- add this script to automatically `one-way sync` from `~/.config` specified folders to `~/MyConfigs`
+```fish
+nvim ~/.local/bin/sync.sh
+```
+- paste
+```
+#!/usr/bin/env bash
+
+FOLDERS=(
+  eza fish hypr kitty lazygit nvim
+  rofi starship yazi swaync waybar zellij
+)
+
+SOURCE="$HOME/.config"
+DEST="$HOME/MyConfigs"
+EXCLUDE_FILE="$DEST/.sync_exclude"
+
+INCLUDES=()
+for folder in "${FOLDERS[@]}"; do
+  INCLUDES+=(--include="/$folder/***")
+done
+
+sync_configs() {
+  rsync -a --delete \
+    --exclude-from="$EXCLUDE_FILE" \
+    "${INCLUDES[@]}" \
+    --exclude='*' \
+    "$SOURCE/" "$DEST/"
+}
+
+WATCH_PATHS=()
+for folder in "${FOLDERS[@]}"; do
+  WATCH_PATHS+=("$SOURCE/$folder")
+done
+
+# Initial sync on startup
+sync_configs
+
+# Re-sync whenever something changes
+inotifywait -m -r \
+  -e close_write,create,delete,move,attrib \
+  --format '%w' \
+  "${WATCH_PATHS[@]}" |
+  while read -r event; do
+    sleep 1
+    sync_configs
+  done
+```
+
+```fish
+chmod +x ~/.local/bin/sync.sh
+```
+
+- create systemd service 
+```fish
+nvim ~/.config/systemd/user/sync.service
+```
+
+- paste
+```
+[Unit]
+Description=Automatically sync MyConfigs
+
+[Service]
+ExecStart=%h/.local/bin/sync.sh
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
+```
+
+- enable service
+
+```fish
+systemctl --user daemon-reload
+systemctl --user enable --now sync.service
+systemctl --user status sync.service
+```
+
+---
