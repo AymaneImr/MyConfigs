@@ -267,7 +267,7 @@ rustup default stable
 ### Apps (AUR)
 
 ```fish
-paru -S brave-bin discord xdg-desktop-portal-hyprland zellij fastfetch glow duf rsync
+paru -S brave-bin discord xdg-desktop-portal-hyprland zellij fastfetch glow duf rsync opencode
 ```
 `glow` is a command-line tool that renders Markdown files.
 `xdg-desktop-portal-hyprland` for discord screen sharing

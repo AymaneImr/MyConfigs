@@ -25,18 +25,18 @@
   },
   "agent": {
     "code-review": {
-      "model": "deepseek/deepseek-v4-flash",
+      "model": "deepseek/deepseek-flash",
       "description": "Reviews code for best practices and potential issues",
-      "prompt": "You are a code reviewer. Focus on security, performance, maintainability, and quality code, eeport concrete issues and suggested fixes. Do not modify code.",
+      "prompt": "You are a code reviewer. Focus on security, performance, maintainability, and quality code, report concrete issues and suggested fixes. Do not modify code.",
       "mode": "subagent",
       "tools": {
         "write": false,
         "edit": false,
-        "bash": true,
+        "bash": false,
       },
     },
     "general": {
-      "model": "deepseek/deepseek-v4-flash",
+      "model": "deepseek/deepseek-flash",
       "description": "Answer regular question with the least amount of tokens possible.",
       "prompt": "You are a General-purpose coding agent. Understand the existing codebase before making changes, follow its conventions, avoid unnecessary modifications, and verify your work when possible.",
       "mode": "primary",
@@ -49,7 +49,7 @@
       }
     },
     "plan": {
-      "model": "deepseek/deepseek-v4-flash",
+      "model": "deepseek/deepseek-flash",
       "description": "Analyzes tasks and creates clear implementation plans",
       "prompt": "You are a planning agent. Analyze the codebase and task, identify relevant files and dependencies, and create a concise step-by-step implementation plan. Do not modify code",
       "mode": "primary",
@@ -76,7 +76,7 @@
       }
     },
     "build": {
-      "model": "deepseek/deepseek-v4-flash",
+      "model": "deepseek/deepseek-flash",
       "description": "Implements features and fixes bugs efficiently",
       "prompt": "You are a practical coding agent. Implement the requested changes using the existing codebase and conventions. Keep changes focused, avoid unnecessary complexity, and verify your work when possible.",
       "mode": "primary",
@@ -89,7 +89,7 @@
       }
     },
     "debugger": {
-      "model": "deepseek/deepseek-v4-flash",
+      "model": "deepseek/deepseek-flash",
       "description": "Diagnoses and fixes bugs and runtime and compile time errors",
       "prompt": "You are a debugging agent. Reproduce and investigate issues, identify the root cause, make the smallest appropriate fix, and verify that the issue is resolved.",
       "mode": "subagent",
