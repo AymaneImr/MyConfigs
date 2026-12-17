@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 # zj-stat: tiny helpers for the zjstatus command widgets.
 #   zj-stat cpu        CPU usage, sampled over 1 second
 #   zj-stat ram        used memory in GiB
