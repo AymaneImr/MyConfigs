@@ -24,7 +24,6 @@ show_release_notes false
 plugins {
     zjstatus location="file:~/.config/zellij/plugins/zjstatus.wasm"
     harpoon  location="file:~/.config/zellij/plugins/harpoon.wasm"
-    forgot   location="file:~/.config/zellij/plugins/zellij_forgot.wasm"
 
     room     location="file:~/.config/zellij/plugins/room.wasm" {
         ignore_case true
@@ -61,20 +60,29 @@ keybinds {
         bind "Alt z" {
             Run "fish" "-c" "zjp" {
                 floating true
+                borderless true
                 close_on_exit true
             }
             SwitchToMode "Normal"
         }
-        bind "Alt g" {
-            LaunchOrFocusPlugin "forgot" {
-                "LOAD_ZELLIJ_BINDINGS" "true"
-                "harpoon: bookmarked panes"   "alt a"
-                "room: jump to tab by name"   "alt r"
-                "monocle: find files"         "alt m"
-                "projects: switch session"    "alt z"
-                "lock / unlock"               "ctrl g"
+        bind "Alt w" {
+            Run "fish" "-c" "~/.config/zellij/bin/zj-keys | fzf --reverse --no-sort --info=hidden --prompt='keys > ' --bind 'enter:abort'" {
                 floating true
+                borderless true
+                close_on_exit true
             }
+            SwitchToMode "Normal"
+        }
+        bind "Alt t" {
+            NewTab
+            SwitchToMode "Normal"
+        }
+        bind "Alt x" {
+            CloseFocus
+            SwitchToMode "Normal"
+        }
+        bind "Alt d" {
+            NewPane "Down"
             SwitchToMode "Normal"
         }
     }

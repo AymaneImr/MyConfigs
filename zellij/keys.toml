@@ -1,0 +1,24 @@
+[plugin]
+"alt a" = "harpoon: bookmarked panes"
+"alt r" = "room: jump to a tab by name"
+"alt z" = "switch session"
+"alt w" = "keybind list"
+
+[tabs]
+"alt t" = "open new tab"
+"ctrl t x" = "close focused tab"
+
+[pane]
+"alt n" = "new pane"
+"alt x" = "close focused pane"
+"alt f" = "toggle floating panes"
+"alt h/j/k/l" = "move focus"
+"alt d" = "new pane below"
+
+[mode]
+"ctrl p" = "pane mode: n new, r right"
+"ctrl t" = "tab mode: n new, r rename"
+"ctrl n" = "resize mode"
+"ctrl s" = "scroll and search mode"
+"ctrl o" = "session mode: w manager, d detach"
+"ctrl q" = "quit"

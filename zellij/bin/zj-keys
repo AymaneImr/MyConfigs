@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# zj-keys: print keys.toml as an aligned cheat sheet: type  key  description.
+set -euo pipefail
+
+keys_file="$HOME/.config/zellij/keys.toml"
+
+awk '
+  /^\[/ {
+    group = $0
+    gsub(/^\[|\].*$/, "", group)
+    next
+  }
+  /^[[:space:]]*"/ {
+    line = $0
+    key = line
+    sub(/^[[:space:]]*"/, "", key)
+    sub(/".*$/, "", key)
+    desc = line
+    sub(/^[[:space:]]*"[^"]*"[[:space:]]*=[[:space:]]*"/, "", desc)
+    sub(/"[[:space:]]*$/, "", desc)
+    printf "%s\t%s\t%s\n", group, key, desc
+  }
+' "$keys_file" | column -t -s $'\t'
