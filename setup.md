@@ -247,7 +247,7 @@ sudo pacman -S fish kitty starship
 ### CLI tools
 
 ```fish
-sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit brightnessctl playerctl hypridle hyprlock hyprsunset swaync libnotify waybar power-profiles-daemon pavucontrol inotify-tools
+sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit brightnessctl playerctl hypridle hyprlock hyprsunset swaync libnotify waybar power-profiles-daemon pavucontrol inotify-tools opencode
 ```
 
 ### Clipboard
@@ -267,7 +267,7 @@ rustup default stable
 ### Apps (AUR)
 
 ```fish
-paru -S brave-bin discord xdg-desktop-portal-hyprland zellij fastfetch glow duf rsync opencode
+paru -S brave-bin discord xdg-desktop-portal-hyprland zellij fastfetch glow duf rsync
 ```
 `glow` is a command-line tool that renders Markdown files.
 `xdg-desktop-portal-hyprland` for discord screen sharing
@@ -279,7 +279,7 @@ paru -S brave-bin discord xdg-desktop-portal-hyprland zellij fastfetch glow duf 
 - Copy all configs to `~/.config`
 
 ```fish
-cp -r ~/MyConfigs/{eza,fish,hypr,kitty,lazygit,nvim,rofi,starship,yazi,swaync,waybar} ~/.config/
+cp -r ~/MyConfigs/{eza,fish,hypr,kitty,lazygit,nvim,rofi,starship,yazi,swaync,waybar,opencode,zellij} ~/.config/
 ```
 
 Open a new terminal so fish and starship load.
