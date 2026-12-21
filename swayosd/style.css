@@ -1,0 +1,46 @@
+window#osd {
+	padding: 3px 6px;
+	border-radius: 6px;
+	background: alpha(#1e1e2e, 0.92);
+}
+
+window#osd #container {
+	margin: 4px;
+}
+
+window#osd image,
+window#osd label {
+	color: #cdd6f4;
+	font-weight: bold;
+	font-size: 11px; 
+}
+
+window#osd image {
+	-gtk-icon-size: 18px;
+}
+
+window#osd progressbar {
+	min-height: 5px;
+	border-radius: 999px;
+	background: transparent;
+	border: none;
+}
+
+window#osd trough {
+	min-height: inherit;
+	border-radius: inherit;
+	border: none;
+	background: alpha(#cdd6f4, 0.2);
+}
+
+window#osd progress {
+	min-height: inherit;
+	border-radius: inherit;
+	border: none;
+	background: #89b4fa;
+}
+
+window#osd progressbar:disabled,
+window#osd image:disabled {
+	opacity: 0.5;
+}

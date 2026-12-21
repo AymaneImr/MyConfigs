@@ -247,7 +247,7 @@ sudo pacman -S fish kitty starship
 ### CLI tools
 
 ```fish
-sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit brightnessctl playerctl hypridle hyprlock hyprsunset swaync libnotify waybar power-profiles-daemon pavucontrol inotify-tools opencode
+sudo pacman -S fzf fd bat eza ripgrep zoxide yazi ffmpeg 7zip jq poppler imagemagick chafa lazygit brightnessctl playerctl hypridle hyprlock hyprsunset swaync libnotify waybar power-profiles-daemon pavucontrol inotify-tools opencode swayosd
 ```
 
 ### Clipboard
@@ -279,7 +279,7 @@ paru -S brave-bin discord xdg-desktop-portal-hyprland zellij fastfetch glow duf 
 - Copy all configs to `~/.config`
 
 ```fish
-cp -r ~/MyConfigs/{eza,fish,hypr,kitty,lazygit,nvim,rofi,starship,yazi,swaync,waybar,opencode,zellij} ~/.config/
+cp -r ~/MyConfigs/{eza,fish,hypr,kitty,lazygit,nvim,rofi,starship,yazi,swaync,waybar,opencode,zellij,swayosd} ~/.config/
 ```
 
 Open a new terminal so fish and starship load.
@@ -448,6 +448,7 @@ nvim ~/.local/bin/sync.sh
 FOLDERS=(
   eza fish hypr kitty lazygit nvim
   rofi starship yazi swaync waybar zellij
+  opencode swayosd
 )
 
 SOURCE="$HOME/.config"
