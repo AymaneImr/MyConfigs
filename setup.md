@@ -417,7 +417,6 @@ cd ~/.config/zellij/plugins/
 rustup target add wasm32-wasip1
 curl -fLO https://github.com/dj95/zjstatus/releases/latest/download/zjstatus.wasm
 curl -fLO https://github.com/rvcas/room/releases/latest/download/room.wasm
-curl -fLO https://github.com/fresh2dev/zellij-autolock/releases/latest/download/zellij-autolock.wasm
 
 git clone git@github.com:Nacho114/harpoon.git
 cd harpoon

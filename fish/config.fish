@@ -43,6 +43,5 @@ if status is-interactive
 
     alias lg lazygit
     alias cat 'bat --paging=never'
-    alias grep rg
 
 end

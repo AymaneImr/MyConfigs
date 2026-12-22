@@ -28,16 +28,6 @@ plugins {
     room     location="file:~/.config/zellij/plugins/room.wasm" {
         ignore_case true
     }
-    autolock location="file:~/.config/zellij/plugins/zellij-autolock.wasm" {
-        is_enabled true
-        triggers "nvim|vim|lazygit|fzf"
-        reaction_seconds "0.3"
-    }
-}
-
-// background plugins
-load_plugins {
-    autolock
 }
 
 // keybinds
