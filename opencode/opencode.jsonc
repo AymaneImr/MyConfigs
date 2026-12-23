@@ -37,6 +37,8 @@
 
     { "action": "skill", "resource": "*", "effect": "allow" },
     { "action": "skill", "resource": "code-review", "effect": "deny" },
+    { "action": "skill", "resource": "writing-plans", "effect": "deny" },
+    { "action": "skill", "resource": "verification-before-completion", "effect": "deny" },
 
     // shell
     { "action": "shell", "resource": "*", "effect": "allow" },
