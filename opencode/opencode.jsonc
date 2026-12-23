@@ -5,7 +5,7 @@
   ],
   "shell": "fish",
   "default_agent": "general",
-  "autoupdate": "notify",
+  "update": "notify",
   "watcher": {
     "ignore": [
       "node_modules/**",
@@ -15,7 +15,7 @@
       "target/**",
     ]
   },
-  "attachment": {
+  "media": {
     "image": {
       "auto_resize": true,
       "max_width": 2000,
@@ -23,133 +23,56 @@
       "max_base64_bytes": 5242880
     }
   },
-  "agent": {
-    "code-review": {
-      "model": "deepseek/deepseek-flash",
-      "description": "Reviews code for best practices and potential issues",
-      "prompt": "You are a code reviewer. Focus on security, performance, maintainability, and quality code, report concrete issues and suggested fixes. Do not modify code.",
-      "mode": "subagent",
-      "tools": {
-        "write": false,
-        "edit": false,
-        "bash": false,
-      },
-    },
-    "general": {
-      "model": "deepseek/deepseek-flash",
-      "description": "Answer regular question with the least amount of tokens possible.",
-      "prompt": "You are a General-purpose coding agent. Understand the existing codebase before making changes, follow its conventions, avoid unnecessary modifications, and verify your work when possible.",
-      "mode": "primary",
-      "tools": {
-        "edit": true,
-        "write": false,
-        "bash": true,
-        "skill": true,
-        "question": true,
-      }
-    },
-    "plan": {
-      "model": "deepseek/deepseek-flash",
-      "description": "Analyzes tasks and creates clear implementation plans",
-      "prompt": "You are a planning agent. Analyze the codebase and task, identify relevant files and dependencies, and create a concise step-by-step implementation plan. Do not modify code",
-      "mode": "primary",
-      "tools": {
-        "write": false,
-        "edit": false,
-        "bash": false,
-        "grep": true,
-        "skill": true,
-        "question": true,
-      }
-    },
-    "build-pro": {
-      "model": "deepseek/deepseek-v4-pro",
-      "description": "Implements complex features and solves difficult engineering tasks",
-      "prompt": "You are a senior software engineer. Implement tasks thoroughly, understand the existing codebase before changing it, follow project conventions, avoid unnecessary changes, and verify your implementation when possible.",
-      "mode": "primary",
-      "tools": {
-        "edit": true,
-        "write": true,
-        "bash": true,
-        "grep": true,
-        "skill": true,
-      }
-    },
-    "build": {
-      "model": "deepseek/deepseek-flash",
-      "description": "Implements features and fixes bugs efficiently",
-      "prompt": "You are a practical coding agent. Implement the requested changes using the existing codebase and conventions. Keep changes focused, avoid unnecessary complexity, and verify your work when possible.",
-      "mode": "primary",
-      "tools": {
-        "write": true,
-        "edit": true,
-        "bash": true,
-        "grep": true,
-        "skill": true,
-      }
-    },
-    "debugger": {
-      "model": "deepseek/deepseek-flash",
-      "description": "Diagnoses and fixes bugs and runtime and compile time errors",
-      "prompt": "You are a debugging agent. Reproduce and investigate issues, identify the root cause, make the smallest appropriate fix, and verify that the issue is resolved.",
-      "mode": "subagent",
-      "tools": {
-        "write": true,
-        "edit": true,
-        "bash": true,
-      }
-    }
-  },
-  "permission": {
-    "read": {
-      "*": "allow",
-      "*.env": "deny",
-      "*.env.*": "deny",
-      "*.env.example": "allow",
-      "~/.ssh/*": "deny",
-      "~/.gnupg/*": "deny",
-    },
-    "external_directory": {
-      "~/*": "ask",
-      "/*": "deny",
-    },
-    "skill": "allow",
-    "bash": {
-      "*": "allow",
-      // git perm
-      "git init": "deny",
-      "git add *": "deny",
-      "git commit *": "deny",
-      "git push *": "deny",
-      "git pull *": "deny",
-      "git merge *": "deny",
-      "git rebase *": "deny",
-      "git reset *": "deny",
-      "git checkout *": "deny",
-      "git switch *": "deny",
-      "git branch *": "deny",
-      "git stash *": "deny",
-      "git cherry-pick *": "deny",
-      "git revert *": "deny",
-      "git clean *": "deny",
-      "git tag *": "deny",
-      "git remote *": "deny",
-      "git clone *": "deny",
-      // shell
-      "rm *": "ask",
-      "mv *": "ask",
-      "kill *": "ask",
-      "pkill *": "ask",
-      "paru *": "ask",
-      "pacman *": "ask",
-      "curl *": "ask",
-      "wget *": "ask",
-      "shutdown *": "deny",
-      "reboot *": "deny",
-      "poweroff *": "deny",
-      // sudo big no no
-      "sudo *": "ask",
-      "su *": "ask",
-    }
-  }
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "read", "resource": "~/.ssh/*", "effect": "deny" },
+    { "action": "read", "resource": "~/.gnupg/*", "effect": "deny" },
+
+    { "action": "external_directory", "resource": "/*", "effect": "deny" },
+    { "action": "external_directory", "resource": "~/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "/tmp/opencode/*", "effect": "allow" },
+
+    { "action": "skill", "resource": "*", "effect": "allow" },
+    { "action": "skill", "resource": "code-review", "effect": "deny" },
+
+    // shell
+    { "action": "shell", "resource": "*", "effect": "allow" },
+    // git perm
+    { "action": "shell", "resource": "git init *", "effect": "deny" },
+    { "action": "shell", "resource": "git add *", "effect": "deny" },
+    { "action": "shell", "resource": "git commit *", "effect": "deny" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git pull *", "effect": "deny" },
+    { "action": "shell", "resource": "git merge *", "effect": "deny" },
+    { "action": "shell", "resource": "git rebase *", "effect": "deny" },
+    { "action": "shell", "resource": "git reset *", "effect": "deny" },
+    { "action": "shell", "resource": "git checkout *", "effect": "deny" },
+    { "action": "shell", "resource": "git switch *", "effect": "deny" },
+    { "action": "shell", "resource": "git branch *", "effect": "deny" },
+    { "action": "shell", "resource": "git stash *", "effect": "deny" },
+    { "action": "shell", "resource": "git cherry-pick *", "effect": "deny" },
+    { "action": "shell", "resource": "git revert *", "effect": "deny" },
+    { "action": "shell", "resource": "git clean *", "effect": "deny" },
+    { "action": "shell", "resource": "git tag *", "effect": "deny" },
+    { "action": "shell", "resource": "git remote *", "effect": "deny" },
+    { "action": "shell", "resource": "git clone *", "effect": "deny" },
+    // shell
+    { "action": "shell", "resource": "rm *", "effect": "ask" },
+    { "action": "shell", "resource": "mv *", "effect": "ask" },
+    { "action": "shell", "resource": "kill *", "effect": "ask" },
+    { "action": "shell", "resource": "pkill *", "effect": "ask" },
+    { "action": "shell", "resource": "paru *", "effect": "ask" },
+    { "action": "shell", "resource": "pacman *", "effect": "ask" },
+    { "action": "shell", "resource": "curl *", "effect": "ask" },
+    { "action": "shell", "resource": "wget *", "effect": "ask" },
+    { "action": "shell", "resource": "shutdown *", "effect": "deny" },
+    { "action": "shell", "resource": "reboot *", "effect": "deny" },
+    { "action": "shell", "resource": "poweroff *", "effect": "deny" },
+    // sudo big no no
+    { "action": "shell", "resource": "sudo *", "effect": "ask" },
+    { "action": "shell", "resource": "su *", "effect": "ask" },
+  ]
 }
